@@ -1,0 +1,40 @@
+:host { display: block; }
+
+.barra-filtros {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+  align-items: center; justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.chip {
+  border: 1px solid #3a4360; background: transparent; color: var(--texto);
+  padding: .45rem 1rem; border-radius: 999px; cursor: pointer; font: inherit;
+  transition: background .2s ease, border-color .2s ease;
+}
+.chip:hover { border-color: var(--acento); }
+.chip.activo { background: var(--acento); border-color: var(--acento); color: #fff; }
+
+.controles { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+input[type="search"] {
+  background: #1d2333; border: 1px solid #3a4360; color: var(--texto);
+  padding: .5rem .9rem; border-radius: 10px; font: inherit; min-width: 220px;
+}
+input[type="search"]:focus { outline: 2px solid var(--acento); border-color: transparent; }
+.interruptor { display: flex; gap: .4rem; align-items: center; cursor: pointer; color: #b9c1d6; }
+.interruptor input { accent-color: var(--acento); width: 1.1rem; height: 1.1rem; }
+
+.contador { color: #8b93a8; font-size: .9rem; margin: 0 0 1rem; }
+
+/* Rejilla responsive mobile-first: 1 columna en móvil (xs), 2 en tablet (sm),
+   3 en escritorio (md) y 4 en pantallas grandes (lg), igual que la rejilla de Bootstrap */
+.rejilla { display: grid; gap: 1.2rem; grid-template-columns: 1fr; }
+@media (min-width: 576px)  { .rejilla { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 992px)  { .rejilla { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1400px) { .rejilla { grid-template-columns: repeat(4, 1fr); } }
+
+.vacio { grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; color: #b9c1d6; }
+
+@media (max-width: 576px) {
+  .controles, input[type="search"] { width: 100%; }
+}

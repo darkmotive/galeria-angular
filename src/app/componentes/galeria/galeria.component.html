@@ -1,0 +1,44 @@
+<section class="barra-filtros" aria-label="Filtros de la galería">
+  <div class="chips" role="group" aria-label="Categorías">
+    @for (cat of categorias; track cat) {
+      <button type="button" class="chip" [class.activo]="categoriaActiva() === cat"
+              [attr.aria-pressed]="categoriaActiva() === cat" (click)="categoriaActiva.set(cat)">
+        {{ cat }}
+      </button>
+    }
+  </div>
+
+  <div class="controles">
+    <input type="search" placeholder="Buscar imagen..." aria-label="Buscar imagen"
+           [ngModel]="textoBusqueda()" (ngModelChange)="textoBusqueda.set($event)" />
+    <label class="interruptor">
+      <input type="checkbox" [ngModel]="soloFavoritas()" (ngModelChange)="soloFavoritas.set($event)" />
+      Solo favoritas ({{ favoritos().size }})
+    </label>
+  </div>
+</section>
+
+<p class="contador" aria-live="polite">Mostrando {{ imagenesFiltradas().length }} de {{ imagenes.length }} imágenes</p>
+
+<div class="rejilla">
+  @for (img of imagenesFiltradas(); track img.id) {
+    <app-tarjeta-imagen
+      [imagen]="img"
+      [favorita]="favoritos().has(img.id)"
+      (seleccionada)="abrirVisor($event)"
+      (favoritoCambiado)="alternarFavorito($event)" />
+  } @empty {
+    <div class="vacio">
+      <p>No hay imágenes que coincidan con los filtros.</p>
+      <button type="button" class="chip activo" (click)="limpiarFiltros()">Limpiar filtros</button>
+    </div>
+  }
+</div>
+
+@if (indiceVisor() !== null) {
+  <app-visor-imagen
+    [imagenes]="imagenesFiltradas()"
+    [indice]="indiceVisor()!"
+    (cambiarIndice)="indiceVisor.set($event)"
+    (cerrar)="cerrarVisor()" />
+}

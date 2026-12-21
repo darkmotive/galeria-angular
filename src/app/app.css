@@ -1,0 +1,10 @@
+:host { display: flex; flex-direction: column; min-height: 100vh; }
+.cabecera { text-align: center; padding: 2.5rem 1rem 1.5rem; }
+.cabecera h1 {
+  margin: 0; font-size: clamp(1.8rem, 4vw, 2.8rem);
+  background: linear-gradient(90deg, #ff9a76, var(--acento), #7c8cff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.cabecera p { margin: .4rem 0 0; color: #8b93a8; }
+.contenedor { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 1rem 2rem; flex: 1; }
+.pie { text-align: center; padding: 1.2rem; color: #6b7389; font-size: .85rem; border-top: 1px solid #232a3d; }

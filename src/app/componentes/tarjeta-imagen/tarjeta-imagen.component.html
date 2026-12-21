@@ -1,0 +1,16 @@
+<figure class="tarjeta" tabindex="0" role="button"
+        [attr.aria-label]="'Ampliar ' + imagen().titulo"
+        (click)="abrir()" (keydown.enter)="abrir()" (keydown.space)="abrir(); $event.preventDefault()">
+  <img appCargaSuave [src]="imagen().miniatura" [alt]="imagen().titulo" loading="lazy" width="600" height="400" />
+
+  <button type="button" class="btn-favorito" [class.activo]="favorita()"
+          [attr.aria-pressed]="favorita()" aria-label="Marcar como favorita"
+          (click)="marcarFavorito($event)">
+    {{ favorita() ? '♥' : '♡' }}
+  </button>
+
+  <figcaption>
+    <span class="etiqueta">{{ imagen().categoria }}</span>
+    <h3>{{ imagen().titulo }}</h3>
+  </figcaption>
+</figure>

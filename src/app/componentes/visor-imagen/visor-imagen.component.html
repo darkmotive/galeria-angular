@@ -1,0 +1,20 @@
+<div class="fondo" (click)="cerrar.emit()" role="dialog" aria-modal="true" [attr.aria-label]="actual().titulo">
+  <div class="contenido" (click)="$event.stopPropagation()">
+    <button type="button" class="cerrar" aria-label="Cerrar" (click)="cerrar.emit()">✕</button>
+
+    @if (imagenes().length > 1) {
+      <button type="button" class="nav izq" aria-label="Imagen anterior" (click)="anterior()">‹</button>
+      <button type="button" class="nav der" aria-label="Imagen siguiente" (click)="siguiente()">›</button>
+    }
+
+    <!-- El @for con track por id fuerza que la imagen se vuelva a crear y se repita la animación -->
+    @for (img of [actual()]; track img.id) {
+      <img class="ampliada" [src]="img.original" [alt]="img.titulo" />
+      <div class="pie">
+        <h2>{{ img.titulo }}</h2>
+        <p>{{ img.descripcion }}</p>
+        <small>{{ indice() + 1 }} / {{ imagenes().length }} · {{ img.categoria }}</small>
+      </div>
+    }
+  </div>
+</div>

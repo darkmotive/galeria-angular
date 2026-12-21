@@ -1,0 +1,12 @@
+/* Estilos globales y variables de tema */
+:root {
+  --fondo: #11151f;
+  --texto: #e8ecf5;
+  --acento: #e0457b;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--fondo); color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
