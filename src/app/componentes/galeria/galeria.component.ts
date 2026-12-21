@@ -17,21 +17,19 @@ const CLAVE_FAVORITOS = 'galeria-favoritos';
 export class GaleriaComponent {
   // Array de imágenes definido en el propio componente (no en el HTML)
   readonly imagenes: Imagen[] = [
-    this.crear(1, 'Amanecer en la sierra', 'Las primeras luces tiñen de rosa las crestas de la sierra.', 'Montaña', 'montana-amanecer'),
-    this.crear(2, 'Cumbres nevadas', 'Pico cubierto de nieve en un día despejado de invierno.', 'Montaña', 'cumbres-nevadas'),
-    this.crear(3, 'Bosque en el valle', 'Pinar al pie de las colinas con el sol de media mañana.', 'Montaña', 'bosque-valle'),
-    this.crear(4, 'Atardecer en la costa', 'El sol se esconde en el horizonte y se refleja en el agua.', 'Mar', 'atardecer-costa'),
-    this.crear(5, 'Bahía a mediodía', 'Aguas turquesas y una pequeña isla frente a la bahía.', 'Mar', 'bahia-mediodia'),
-    this.crear(6, 'Luna sobre el mar', 'Noche tranquila con la luna iluminando el oleaje.', 'Mar', 'luna-sobre-el-mar'),
-    this.crear(7, 'Skyline al atardecer', 'Silueta de los rascacielos con el sol justo detrás.', 'Ciudad', 'skyline-atardecer'),
-    this.crear(8, 'Ciudad nocturna', 'Ventanas encendidas en la ciudad que no duerme.', 'Ciudad', 'ciudad-nocturna'),
-    this.crear(9, 'Niebla urbana', 'Edificios que se difuminan entre la niebla de la mañana.', 'Ciudad', 'niebla-urbana'),
-    this.crear(10, 'Vía Láctea', 'Cielo limpio de contaminación lumínica lleno de estrellas.', 'Noche', 'via-lactea'),
-    this.crear(11, 'Aurora boreal', 'Cortinas de luz verde bailando sobre las colinas.', 'Noche', 'aurora-boreal'),
-    this.crear(12, 'Luna llena en el bosque', 'La luna llena asoma por encima de los pinos.', 'Noche', 'luna-llena-bosque'),
+    this.crear(1, 'Pala Siux', 'Pala de pádel Siux en azul y plata con agujeros en todo el plano.', 'Pádel', 'pala-siux'),
+    this.crear(2, 'Pala Varlion', 'Pala de pádel Varlion en gris con detalles en turquesa.', 'Pádel', 'pala-varlion'),
+    this.crear(3, 'Pala Kuikma', 'Pala de pádel Kuikma en gris y azul, con cordón y grip blanco.', 'Pádel', 'pala-kuikma'),
+    this.crear(4, 'Raqueta Wilson', 'Raqueta de tenis Wilson con marco rojo y negro.', 'Tenis', 'raqueta-wilson'),
+    this.crear(5, 'Raqueta Artengo', 'Raqueta de tenis Artengo en blanco y negro.', 'Tenis', 'raqueta-artengo'),
+    this.crear(6, 'Pelotas de tenis', 'Dos botes de pelotas de tenis Kuikma de Decathlon.', 'Tenis', 'pelotas-tenis'),
+    this.crear(7, 'Deportivas Kuikma', 'Zapatillas de pádel Kuikma en azul turquesa.', 'Calzado', 'deportivas-kuikma'),
+    this.crear(8, 'Deportivas New Balance', 'Zapatillas New Balance en azul marino.', 'Calzado', 'deportivas-nb'),
+    this.crear(9, 'Bolsa de deporte Babolat', 'Paletero Babolat en negro con detalles amarillos y azules.', 'Bolsas', 'bolsa-babolat'),
+    this.crear(10, 'Bolsa de deporte Artengo', 'Bolsa de deporte Artengo en negro con detalles naranjas.', 'Bolsas', 'bolsa-artengo'),
   ];
 
-  readonly categorias: (Categoria | 'Todas')[] = ['Todas', 'Montaña', 'Mar', 'Ciudad', 'Noche'];
+  readonly categorias: (Categoria | 'Todas')[] = ['Todas', 'Pádel', 'Tenis', 'Calzado', 'Bolsas'];
 
   // Estado de la vista con signals
   categoriaActiva = signal<Categoria | 'Todas'>('Todas');
@@ -79,7 +77,7 @@ export class GaleriaComponent {
   }
 
   private normalizar(texto: string): string {
-    // Quitamos tildes y mayúsculas para que "montana" encuentre "Montaña"
+    // Quitamos tildes y mayúsculas para que "padel" encuentre "Pádel"
     return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   }
 

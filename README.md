@@ -1,4 +1,4 @@
-# Galería de paisajes · Angular
+# Mi equipamiento deportivo · Galería en Angular
 
 Actividad 2 de *Desarrollo de aplicaciones en red* (Jorge Rueda Pérez).
 SPA en Angular 22 con componentes standalone: galería, tarjeta de imagen y visor ampliado.

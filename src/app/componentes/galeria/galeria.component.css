@@ -27,11 +27,12 @@ input[type="search"]:focus { outline: 2px solid var(--acento); border-color: tra
 .contador { color: #8b93a8; font-size: .9rem; margin: 0 0 1rem; }
 
 /* Rejilla responsive mobile-first: 1 columna en móvil (xs), 2 en tablet (sm),
-   3 en escritorio (md) y 4 en pantallas grandes (lg), igual que la rejilla de Bootstrap */
+   3 en escritorio (md), 4 en pantallas grandes (lg) y 5 en muy grandes (xl), igual que la rejilla de Bootstrap */
 .rejilla { display: grid; gap: 1.2rem; grid-template-columns: 1fr; }
 @media (min-width: 576px)  { .rejilla { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 992px)  { .rejilla { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 1400px) { .rejilla { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1200px) { .rejilla { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1400px) { .rejilla { grid-template-columns: repeat(5, 1fr); } }
 
 .vacio { grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; color: #b9c1d6; }
 
