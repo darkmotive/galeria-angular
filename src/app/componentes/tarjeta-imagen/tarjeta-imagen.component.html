@@ -5,7 +5,8 @@
 
   <button type="button" class="btn-favorito" [class.activo]="favorita()"
           [attr.aria-pressed]="favorita()" aria-label="Marcar como favorita"
-          (click)="marcarFavorito($event)">
+          (click)="marcarFavorito($event)"
+          (keydown.enter)="$event.stopPropagation()" (keydown.space)="$event.stopPropagation()">
     {{ favorita() ? '♥' : '♡' }}
   </button>
 

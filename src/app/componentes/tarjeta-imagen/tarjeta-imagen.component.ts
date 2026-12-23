@@ -22,7 +22,7 @@ export class TarjetaImagenComponent {
   }
 
   marcarFavorito(evento: Event): void {
-    evento.stopPropagation(); // que el clic en el corazón no abra también el visor
+    evento.stopPropagation(); // que el corazón no abra también el visor (el teclado se frena en la plantilla)
     this.favoritoCambiado.emit(this.imagen().id);
   }
 }

@@ -1,4 +1,4 @@
-import { Component, HostListener, computed, input, output } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, computed, input, output } from '@angular/core';
 import { Imagen } from '../../models/imagen.model';
 
 // Visor modal (lightbox) para ver la imagen ampliada con navegación anterior/siguiente.
@@ -7,7 +7,7 @@ import { Imagen } from '../../models/imagen.model';
   templateUrl: './visor-imagen.component.html',
   styleUrl: './visor-imagen.component.css',
 })
-export class VisorImagenComponent {
+export class VisorImagenComponent implements OnInit, OnDestroy {
   imagenes = input.required<Imagen[]>(); // lista filtrada que se está mostrando
   indice = input.required<number>();
 
@@ -15,6 +15,15 @@ export class VisorImagenComponent {
   cambiarIndice = output<number>();
 
   actual = computed(() => this.imagenes()[this.indice()]);
+
+  // Mientras el visor está abierto la página de fondo no se desplaza
+  ngOnInit(): void {
+    document.body.style.overflow = 'hidden';
+  }
+
+  ngOnDestroy(): void {
+    document.body.style.overflow = '';
+  }
 
   anterior(): void {
     const total = this.imagenes().length;
